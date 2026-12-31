@@ -1,0 +1,8 @@
+/vendor
+/node_modules
+/storage
+/bootstrap/cache
+/public/hot
+/public/storage
+.env
+.phpunit.result.cache

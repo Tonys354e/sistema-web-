@@ -1,0 +1,37 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-BkoXe1Ex.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/fonts/figtree.woff2": {
+    "file": "assets/figtree-BotCrtXF.woff2",
+    "src": "resources/fonts/figtree.woff2"
+  },
+  "resources/img/emblema-blanco.png": {
+    "file": "assets/emblema-blanco-BZOBFMVr.png",
+    "src": "resources/img/emblema-blanco.png"
+  },
+  "resources/img/emblema.png": {
+    "file": "assets/emblema-C7PWkMHh.png",
+    "src": "resources/img/emblema.png"
+  },
+  "resources/img/logo-caritas-abancay-blanco.png": {
+    "file": "assets/logo-caritas-abancay-blanco-BBo1mxbX.png",
+    "src": "resources/img/logo-caritas-abancay-blanco.png"
+  },
+  "resources/img/logo-caritas-abancay.png": {
+    "file": "assets/logo-caritas-abancay-Bek3i-d_.png",
+    "src": "resources/img/logo-caritas-abancay.png"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-Cq1u39yw.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

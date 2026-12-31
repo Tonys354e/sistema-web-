@@ -1,0 +1,1068 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/*
+ * Estilos propios del sistema de trámite documentario. Todo es local: no requiere Internet.
+ *
+ * Reglas del diseño: fondo neutro cálido, tarjetas blancas con una sombra muy suave y sin bordes.
+ * El rojo de Cáritas es el único color de marca; los demás colores quedan para los estados.
+ * Dentro de cada tarjeta se separa con espacio y tipografía, sin líneas.
+ */
+
+@font-face {
+    font-family: 'Figtree';
+    src: url('../fonts/figtree.woff2') format('woff2');
+    font-weight: 300 900;
+    font-display: swap;
+}
+
+:root,
+[data-bs-theme='light'] {
+    --rojo: #920101;
+    --rojo-hondo: #6f0001;
+
+    --tinta: #241a18;
+    --tinta-suave: #685a56;
+    --fondo: #f7f4f2;
+    --neutro: #f4f0ee;
+    --neutro-hondo: #e9e2df;
+
+    --radio: 0.75rem;
+    --radio-tarjeta: 1rem;
+    --sombra: 0 1px 2px rgba(60, 40, 34, 0.04), 0 6px 20px -8px rgba(60, 40, 34, 0.12);
+    --margen: clamp(1rem, 3vw, 2.5rem);
+
+    --bs-font-sans-serif: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+    --bs-body-color: var(--tinta);
+    --bs-body-color-rgb: 36, 26, 24;
+    --bs-secondary-color: var(--tinta-suave);
+    --bs-secondary-rgb: 104, 90, 86;
+    --bs-border-color: var(--neutro-hondo);
+    --bs-primary: var(--rojo);
+    --bs-primary-rgb: 146, 1, 1;
+    --bs-link-color: var(--rojo);
+    --bs-link-hover-color: var(--rojo-hondo);
+    --bs-link-color-rgb: 146, 1, 1;
+    --bs-link-hover-color-rgb: 111, 0, 1;
+    --bs-focus-ring-color: rgba(36, 26, 24, 0.22);
+    --bs-border-radius: var(--radio);
+    --bs-border-radius-lg: var(--radio);
+    --bs-border-radius-sm: var(--radio);
+}
+
+body {
+    background: var(--fondo);
+    -webkit-font-smoothing: antialiased;
+}
+
+.icono {
+    width: 1.125em;
+    height: 1.125em;
+    flex: none;
+}
+
+/* ---------------------------------------------------------------- Estructura */
+
+.aplicacion {
+    display: flex;
+    min-height: 100vh;
+}
+
+.lateral {
+    --bs-offcanvas-width: 17rem;
+    --bs-offcanvas-border-width: 0;
+    width: 16rem;
+    flex: none;
+}
+
+.lateral-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem 0.875rem;
+    background: #fff;
+    overflow: hidden auto;
+}
+
+@media (min-width: 992px) {
+    .lateral-panel {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+}
+
+.marca {
+    position: relative;
+    padding: 0 0.75rem;
+}
+
+.marca-logo {
+    display: block;
+    width: 10.5rem;
+    max-width: 100%;
+    height: auto;
+}
+
+.marca .btn-close {
+    position: absolute;
+    top: 0;
+    right: 0.25rem;
+}
+
+.menu-lateral .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radio);
+    color: var(--tinta);
+    font-weight: 500;
+    line-height: 1.25;
+    transition: background-color 0.15s;
+}
+
+.menu-lateral .nav-link > .icono {
+    font-size: 1.0625rem;
+    color: var(--tinta-suave);
+}
+
+.menu-lateral .nav-link:hover {
+    background: var(--neutro);
+}
+
+.menu-lateral .nav-link.active {
+    background: var(--rojo);
+    color: #fff;
+    font-weight: 600;
+}
+
+.menu-lateral .nav-link.active > .icono {
+    color: inherit;
+}
+
+.menu-lateral .nav-link:focus-visible,
+.cabecera-enlace:focus-visible,
+.conteo:focus-visible {
+    outline: 2px solid var(--tinta);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.menu-lateral .contador {
+    margin-left: auto;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.principal {
+    flex: 1;
+    min-width: 0;
+}
+
+.cabecera {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    min-height: 4.25rem;
+    padding: 0.5rem var(--margen);
+    background: #fff;
+}
+
+.cabecera-fecha {
+    display: none;
+    color: var(--tinta-suave);
+}
+
+.cabecera-usuario {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    margin-left: auto;
+    line-height: 1.3;
+}
+
+.cabecera-iniciales {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--neutro-hondo);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.cabecera-enlace {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: var(--radio);
+    background: none;
+    color: var(--tinta);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.cabecera-enlace:hover {
+    background: var(--neutro);
+    color: var(--tinta);
+}
+
+.encabezado,
+.contenido {
+    width: 100%;
+    max-width: 88rem;
+    padding: 0 var(--margen);
+}
+
+.encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
+}
+
+.encabezado-texto {
+    flex: 1 1 20rem;
+    min-width: 0;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.encabezado p {
+    max-width: 65ch;
+    margin: 0.375rem 0 0;
+    font-size: 1.0625rem;
+    color: var(--tinta-suave);
+}
+
+.encabezado-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.encabezado .encabezado-codigo {
+    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.encabezado .encabezado-asunto {
+    font-size: 1.1875rem;
+    color: var(--tinta);
+}
+
+.numero-siguiente {
+    font-size: 1.0625rem;
+    color: var(--tinta-suave);
+}
+
+.numero-siguiente strong {
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+    color: var(--rojo);
+    vertical-align: -0.09em;
+}
+
+.contenido {
+    padding-bottom: 3rem;
+}
+
+.cabecera + .contenido {
+    padding-top: 2rem;
+}
+
+@media (min-width: 768px) {
+    .cabecera-fecha {
+        display: block;
+    }
+}
+
+/* ---------------------------------------------------------------- Conteos */
+
+.conteos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.conteo {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.375rem;
+    border-radius: var(--radio-tarjeta);
+    background: #fff;
+    box-shadow: var(--sombra);
+    color: var(--tinta);
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.conteo > .icono {
+    margin-bottom: 0.875rem;
+    font-size: 1.25rem;
+    color: var(--tinta-suave);
+}
+
+.conteo-numero {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+}
+
+.conteo-etiqueta {
+    font-weight: 600;
+}
+
+.conteo-nota {
+    font-size: 0.9375rem;
+    color: var(--tinta-suave);
+}
+
+a.conteo:hover {
+    background: #fdfbfa;
+}
+
+/* La cifra que está filtrando la lista. */
+.conteo.activo,
+.conteo.activo > .icono {
+    color: var(--rojo);
+}
+
+/* Avance del trámite en la ficha. */
+.avance {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    list-style: none;
+}
+
+.avance .pendiente {
+    color: var(--tinta-suave);
+}
+
+.avance-fecha {
+    display: block;
+    padding-left: 1.125rem;
+    color: var(--tinta-suave);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+    .conteos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .conteo {
+        padding: 1rem;
+    }
+
+    .conteo:nth-child(odd):last-child {
+        grid-column: 1 / -1;
+    }
+
+    .conteo > .icono {
+        margin-bottom: 0.5rem;
+    }
+
+    .avance {
+        gap: 0.5rem;
+        padding: 1rem;
+        font-size: 0.9375rem;
+    }
+
+    .avance-fecha {
+        padding: 0;
+    }
+}
+
+/* ---------------------------------------------------------------- Tarjetas */
+
+.card {
+    --bs-card-border-width: 0;
+    --bs-card-border-radius: var(--radio-tarjeta);
+    --bs-card-inner-border-radius: var(--radio-tarjeta);
+    --bs-card-cap-bg: transparent;
+    --bs-card-spacer-x: 1.5rem;
+    --bs-card-spacer-y: 1.5rem;
+    --bs-card-cap-padding-x: 1.5rem;
+    --bs-card-cap-padding-y: 1.375rem;
+}
+
+.card.shadow-sm {
+    box-shadow: var(--sombra) !important;
+}
+
+.card > .card-header {
+    padding-bottom: 0;
+    border: 0;
+}
+
+.card > .card-header + .card-body {
+    padding-top: 1rem;
+}
+
+.card .h6 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.contenido .card.mb-3,
+.contenido .card.mb-4 {
+    margin-bottom: 1.25rem !important;
+}
+
+.contenido > .row,
+.contenido > form > .row {
+    --bs-gutter-x: 1.25rem;
+    --bs-gutter-y: 1.25rem;
+}
+
+.barra-filtros {
+    margin: 0;
+    padding: 1.25rem 1.125rem 0.25rem;
+}
+
+.card > .table-responsive {
+    padding: 1rem 0.5rem 0.75rem;
+    border-radius: var(--radio-tarjeta);
+}
+
+/* ---------------------------------------------------------------- Botones */
+
+.btn {
+    --bs-btn-font-weight: 600;
+    --bs-btn-border-width: 0;
+    --bs-btn-border-radius: var(--radio);
+    --bs-btn-padding-x: 1.25rem;
+    --bs-btn-padding-y: 0.6875rem;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-lg {
+    --bs-btn-font-size: 1.0625rem;
+    --bs-btn-padding-x: 1.625rem;
+    --bs-btn-padding-y: 0.8125rem;
+    --bs-btn-border-radius: var(--radio);
+}
+
+.btn-primary,
+.btn-success {
+    --bs-btn-bg: var(--rojo);
+    --bs-btn-hover-bg: var(--rojo-hondo);
+    --bs-btn-active-bg: var(--rojo-hondo);
+    --bs-btn-disabled-bg: var(--rojo);
+    --bs-btn-focus-shadow-rgb: 146, 1, 1;
+}
+
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-warning,
+.btn-outline-success {
+    --bs-btn-color: var(--tinta);
+    --bs-btn-bg: var(--neutro);
+    --bs-btn-hover-color: var(--tinta);
+    --bs-btn-hover-bg: var(--neutro-hondo);
+    --bs-btn-active-color: var(--tinta);
+    --bs-btn-active-bg: var(--neutro-hondo);
+    --bs-btn-focus-shadow-rgb: 104, 90, 86;
+}
+
+.btn-link {
+    --bs-btn-color: var(--tinta-suave);
+    --bs-btn-hover-color: var(--tinta);
+    --bs-btn-active-color: var(--tinta);
+    text-decoration: none;
+}
+
+/* Sobre el fondo de la página, el botón secundario es blanco. */
+.encabezado .btn-outline-secondary {
+    --bs-btn-bg: #fff;
+}
+
+.btn > .icono:first-child:not(:only-child) {
+    margin: -0.125rem 0.5rem 0 0;
+}
+
+/* Indicador de carga mientras se procesa un formulario. */
+.btn.cargando {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.btn.cargando > * {
+    visibility: hidden;
+}
+
+.btn.cargando::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: auto;
+    border: 2px solid var(--giro, var(--tinta));
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+}
+
+.btn-primary,
+.btn-success {
+    --giro: #fff;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+/* ---------------------------------------------------------------- Formularios */
+
+.form-label {
+    margin-bottom: 0.4375rem;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    min-height: 3rem;
+    padding: 0.6875rem 1rem;
+    border-color: transparent;
+    background-color: var(--neutro);
+    transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.form-select {
+    padding-right: 2.5rem;
+}
+
+.form-control:hover,
+.form-select:hover {
+    background-color: var(--neutro-hondo);
+}
+
+.form-control::placeholder {
+    color: #74655f;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    /* Tinta, no rojo: el foco no debe parecer un error de validación. */
+    border-color: transparent;
+    background-color: #fff;
+    box-shadow: 0 0 0 2px var(--tinta);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.form-control::file-selector-button {
+    margin: -0.6875rem 1rem -0.6875rem -1rem;
+    padding: 0.6875rem 1rem;
+    border: 0;
+    background: var(--neutro-hondo);
+    font-weight: 600;
+}
+
+.form-check-input {
+    border-color: #8c7d78;
+}
+
+.form-check-input:checked,
+.form-check-input:checked:focus {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+/* Lista de casillas con desplazamiento propio. */
+.lista-casillas {
+    max-height: 17rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radio);
+    background: var(--neutro);
+    overflow-y: auto;
+}
+
+.lista-casillas .form-check {
+    margin-bottom: 0.4375rem;
+}
+
+/* ---------------------------------------------------------------- Tablas */
+
+.table {
+    --bs-table-color: var(--tinta);
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: var(--neutro);
+    --bs-table-hover-color: var(--tinta);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.8125rem 1.5rem 0.8125rem 0;
+    border: 0;
+}
+
+.table > thead > tr > th {
+    --bs-table-bg: transparent;
+    padding-top: 0;
+    padding-bottom: 0.625rem;
+    color: var(--tinta-suave);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.table > :not(caption) > * > :first-child {
+    padding-left: 1rem;
+    border-radius: var(--radio) 0 0 var(--radio);
+}
+
+.table > :not(caption) > * > :last-child {
+    padding-right: 1rem;
+    border-radius: 0 var(--radio) var(--radio) 0;
+}
+
+.table td {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Acciones de la fila: enlaces de texto. «enlace-fila» hace que toda la fila abra el documento. */
+.table .btn-sm:not(.btn-primary) {
+    --bs-btn-color: var(--rojo);
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-color: var(--rojo-hondo);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-active-color: var(--rojo-hondo);
+    --bs-btn-active-bg: transparent;
+    --bs-btn-font-size: 1rem;
+    --bs-btn-padding-x: 0;
+    --bs-btn-padding-y: 0.25rem;
+}
+
+.table .btn-sm {
+    position: relative;
+    z-index: 1;
+    margin-left: 1rem;
+}
+
+.table .btn-primary {
+    --bs-btn-font-size: 1rem;
+    --bs-btn-padding-x: 1rem;
+    --bs-btn-padding-y: 0.375rem;
+    --bs-btn-border-radius: 0.625rem;
+}
+
+.table .btn-sm:not(.btn-primary):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.table tr:has(.enlace-fila) {
+    position: relative;
+}
+
+.table .btn-sm.enlace-fila {
+    position: static;
+}
+
+.table .enlace-fila::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.principal-texto {
+    display: block;
+    font-weight: 600;
+}
+
+.codigo-numero {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.detalle {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--tinta-suave);
+}
+
+.persona {
+    line-height: 1.4;
+}
+
+.persona-nombre {
+    display: block;
+}
+
+.pagination {
+    --bs-pagination-border-width: 0;
+    --bs-pagination-color: var(--tinta);
+    --bs-pagination-bg: transparent;
+    --bs-pagination-hover-color: var(--tinta);
+    --bs-pagination-hover-bg: var(--neutro);
+    --bs-pagination-focus-color: var(--tinta);
+    --bs-pagination-focus-bg: var(--neutro);
+    --bs-pagination-active-bg: var(--rojo);
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-padding-x: 0.9375rem;
+    --bs-pagination-padding-y: 0.5625rem;
+    gap: 0.25rem;
+}
+
+.page-link {
+    border-radius: var(--radio);
+}
+
+.table > tbody > .vacio > td {
+    --bs-table-hover-bg: transparent;
+    padding: 2.5rem 1rem;
+}
+
+.vacio strong {
+    font-size: 1.375rem;
+    letter-spacing: -0.015em;
+}
+
+/* ---------------------------------------------------------------- Estados y avisos */
+
+/* RN-08: el rojo identifica a Cáritas; ningún estado ni antigüedad lo usa como alarma. */
+.etiqueta {
+    --punto: #8c7d78;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.etiqueta::before {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--punto);
+}
+
+.etiqueta-registrado {
+    --punto: #2f6fd6;
+}
+
+.etiqueta-proceso {
+    --punto: #e09200;
+}
+
+.etiqueta-atendido,
+.etiqueta-activo {
+    --punto: #1f8f58;
+}
+
+.badge {
+    --bs-badge-font-size: 0.875rem;
+    --bs-badge-font-weight: 600;
+    --bs-badge-padding-x: 0;
+    --bs-badge-padding-y: 0;
+    --bs-badge-color: var(--tinta-suave);
+}
+
+.badge.text-bg-dark {
+    background: none !important;
+    color: var(--rojo) !important;
+}
+
+.badge.text-bg-light {
+    border: 0 !important;
+    background: none !important;
+    color: var(--tinta-suave) !important;
+}
+
+.antiguedad {
+    color: var(--tinta-suave);
+}
+
+.alert {
+    border: 0;
+    --bs-alert-border-radius: var(--radio-tarjeta);
+    --bs-alert-padding-x: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.alert-con-icono {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.alert-con-icono .icono {
+    margin-top: 0.1875rem;
+}
+
+.alert-info {
+    --bs-alert-bg: #fff;
+    --bs-alert-color: var(--tinta);
+    --bs-alert-link-color: var(--rojo);
+    box-shadow: var(--sombra);
+}
+
+.aviso-exito {
+    --bs-toast-border-width: 0;
+    --bs-toast-bg: var(--tinta);
+    --bs-toast-color: #fff;
+    --bs-toast-max-width: 27rem;
+    --bs-toast-font-size: 1.0625rem;
+    --bs-toast-border-radius: var(--radio);
+    --bs-toast-box-shadow: 0 1rem 2.5rem -0.75rem rgba(36, 26, 24, 0.5);
+}
+
+.aviso-exito.show {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+}
+
+.aviso-exito > .icono {
+    margin-top: 0.25rem;
+}
+
+.aviso-exito .btn-close {
+    filter: invert(1);
+}
+
+.modal-content {
+    --bs-modal-border-width: 0;
+    --bs-modal-border-radius: 1.25rem;
+    --bs-modal-header-border-width: 0;
+    --bs-modal-footer-border-width: 0;
+    --bs-modal-padding: 1.75rem;
+    --bs-modal-header-padding: 1.75rem 1.75rem 0;
+    box-shadow: 0 1.5rem 4rem -1rem rgba(36, 26, 24, 0.5);
+}
+
+.modal-footer {
+    padding: 0 1.5rem 1.5rem;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+/* ---------------------------------------------------------------- Ficha del documento */
+
+.datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1.375rem 2rem;
+    margin: 0;
+}
+
+.datos .ancho {
+    grid-column: 1 / -1;
+}
+
+.datos dt {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--tinta-suave);
+}
+
+.datos dd {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.proveido {
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.destinatario {
+    padding-top: 1.125rem;
+}
+
+.confirmacion-icono {
+    font-size: 2.5rem;
+    color: #1f8f58;
+}
+
+.confirmacion-codigo {
+    margin: 0 0 1rem;
+    font-size: clamp(3rem, 2rem + 4vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.recorrido {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 1.25rem 1.5rem 1.5rem;
+    list-style: none;
+}
+
+.recorrido li {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 0 2rem;
+}
+
+.recorrido time {
+    grid-row: 1;
+    grid-column: 1;
+    color: var(--tinta-suave);
+    font-variant-numeric: tabular-nums;
+}
+
+.recorrido li > div {
+    grid-column: 2;
+    max-width: 65ch;
+}
+
+@media (max-width: 575.98px) {
+    .recorrido li {
+        display: block;
+    }
+}
+
+/* ---------------------------------------------------------------- Ingreso */
+
+.ingreso {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    min-height: 100vh;
+    background: var(--rojo);
+}
+
+.ingreso-presentacion {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.75rem, 4vw, 4rem);
+    color: #fff;
+    overflow: hidden;
+}
+
+/* El emblema de Cáritas, recortado por el borde. */
+.ingreso-emblema {
+    position: absolute;
+    right: -18%;
+    bottom: -14%;
+    z-index: -1;
+    width: 78%;
+    opacity: 0.1;
+}
+
+.ingreso-presentacion .marca-logo {
+    width: clamp(11rem, 17vw, 15rem);
+}
+
+.ingreso-lema {
+    max-width: 12ch;
+    margin: 0;
+    font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+}
+
+.ingreso-formulario {
+    display: grid;
+    align-items: center;
+    padding: 2.5rem clamp(1.5rem, 6vw, 6.5rem);
+    border-radius: 1.75rem 0 0 1.75rem;
+    background: #fff;
+}
+
+.ingreso-formulario > div {
+    width: 100%;
+    max-width: 25rem;
+}
+
+.ingreso-formulario h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+@media (max-width: 991.98px) {
+    .ingreso {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .ingreso-lema {
+        max-width: none;
+        font-size: 1.75rem;
+    }
+
+    .ingreso-emblema {
+        right: -12%;
+        bottom: -60%;
+        width: 60%;
+    }
+
+    .ingreso-formulario {
+        align-items: start;
+        border-radius: 1.75rem 1.75rem 0 0;
+    }
+
+    .ingreso-formulario > div {
+        margin: 0 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

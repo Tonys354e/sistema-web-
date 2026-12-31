@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: caritas-tramite
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /up
+    autoDeployTrigger: commit
+    envVars:
+      - key: CLAVE_PRUEBA
+        sync: false
+      - key: APP_KEY
+        generateValue: true
+      - key: DB_URL
+        fromDatabase:
+          name: caritas-tramite-db
+          property: connectionString
+      - { key: APP_NAME, value: "Trámite Documentario Cáritas Abancay" }
+      - { key: APP_ENV, value: demo }
+      - { key: APP_DEBUG, value: "false" }
+      - { key: APP_LOCALE, value: es }
+      - { key: APP_FALLBACK_LOCALE, value: es }
+      - { key: APP_FAKER_LOCALE, value: es_PE }
+      - { key: APP_TIMEZONE, value: America/Lima }
+      - { key: DB_CONNECTION, value: pgsql }
+      - { key: SESSION_DRIVER, value: database }
+      - { key: SESSION_LIFETIME, value: "30" }
+      - { key: SESSION_SECURE_COOKIE, value: "true" }
+      - { key: CACHE_STORE, value: database }
+      - { key: QUEUE_CONNECTION, value: sync }
+      - { key: MAIL_MAILER, value: log }
+      - { key: LOG_CHANNEL, value: stderr }
+      - { key: LOG_LEVEL, value: warning }
+      - { key: PDF_EN_BASE, value: "true" }
+
+databases:
+  - name: caritas-tramite-db
+    plan: free
+    region: virginia
