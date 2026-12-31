@@ -11,7 +11,13 @@ sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:$PORT>/" /etc/apache2/sites-av
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
-php artisan migrate --force
+# La base puede tardar en estar lista la primera vez.
+n=0
+until php artisan migrate --force; do
+    n=$((n + 1))
+    [ "$n" -ge 20 ] && exit 1
+    sleep 3
+done
 php artisan publicacion:preparar
 chown -R www-data:www-data storage bootstrap/cache
 exec apache2ctl -D FOREGROUND
